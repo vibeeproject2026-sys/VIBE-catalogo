@@ -844,8 +844,8 @@ function cartEmptyHtml() {
 function cartProgressHtml(subtotal) {
   const minProgress = Math.min(100, (subtotal / MINIMUM_ORDER_SUBTOTAL) * 100);
   const minMessage = subtotal >= MINIMUM_ORDER_SUBTOTAL
-    ? "¡Mínimo de compra alcanzado!"
-    : `Te faltan <strong>${money(MINIMUM_ORDER_SUBTOTAL - subtotal)}</strong> para alcanzar el mínimo de compra de $40.000`;
+    ? "¡Mínimo de $40.000 alcanzado!"
+    : `Para envíos fuera de Chía, te faltan <strong>${money(MINIMUM_ORDER_SUBTOTAL - subtotal)}</strong> para completar el mínimo`;
   let benefitProgress, benefitMessage;
   if (subtotal >= 250000) {
     benefitProgress = 100;
@@ -859,7 +859,7 @@ function cartProgressHtml(subtotal) {
   }
   return `<section class="cart-progress" aria-label="Progreso de compra y beneficios">
     <div class="cart-progress-item">
-      <div class="cart-progress-copy"><strong>Compra mínima: $40.000</strong><span>${minMessage}</span></div>
+      <div class="cart-progress-copy"><strong>Mínimo para envíos fuera de Chía: $40.000</strong><span>${minMessage}</span></div>
       <div class="cart-progress-track" role="progressbar" aria-label="Progreso hacia el mínimo de compra" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(minProgress)}"><span style="width:${minProgress}%"></span></div>
     </div>
     <div class="cart-progress-item">
