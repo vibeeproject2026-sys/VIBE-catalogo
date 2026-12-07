@@ -347,6 +347,7 @@
   </div>
   <div id="cartItems" class="cart-items"></div>
   <div class="cart-foot">
+    <div id="cartProgress"></div>
     <div class="total"><span>Subtotal</span><strong id="cartTotal">$0</strong></div>
     <button id="checkoutButton" class="button dark full">Continuar pedido</button>
     <small>Registra tu pedido en VIBE y nos pondremos en contacto contigo por WhatsApp para confirmar los detalles.</small>
@@ -385,6 +386,19 @@
       <button type="submit" class="button dark">Ver resultados</button>
     </div>
   </form>
+</dialog>
+<dialog id="minimumNoticeDialog" class="minimum-notice-dialog" aria-labelledby="minimumNoticeTitle">
+  <div class="minimum-notice-content">
+    <p class="eyebrow">VIBE BEAUTY</p>
+    <h2 id="minimumNoticeTitle">¡Antes de continuar!</h2>
+    <p>El valor mínimo de compra para envíos fuera de Chía es de <strong>$40.000</strong>.</p>
+    <p>Si te encuentras fuera de Chía, debes completar el pedido hasta alcanzar el mínimo requerido.</p>
+    <small>El costo del envío se confirma posteriormente por WhatsApp.</small>
+    <div class="minimum-notice-actions">
+      <button type="button" class="button outline" id="minimumNoticeContinue">Seguir comprando</button>
+      <button type="button" class="button dark" id="minimumNoticeChia">Estoy en Chía</button>
+    </div>
+  </div>
 </dialog>
 <dialog id="checkoutDialog">
   <div class="dialog-head">
