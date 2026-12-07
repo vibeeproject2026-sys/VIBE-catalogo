@@ -849,24 +849,26 @@ function cartProgressHtml(subtotal) {
         <div class="cart-progress-copy"><strong>¡Completa tu compra y disfruta tu VIBE!</strong><span>¡Estás muy cerca! Te faltan <strong>${money(MINIMUM_ORDER_SUBTOTAL - subtotal)}</strong> para completar el pedido mínimo de $40.000 en compras fuera de Chía</span></div>
         <div class="cart-progress-track" role="progressbar" aria-label="Progreso hacia el mínimo de compra" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(minProgress)}"><span style="width:${minProgress}%"></span></div>
       </div>`;
-  let benefitProgress, benefitMessage;
+  let benefitItem;
   if (subtotal >= 250000) {
-    benefitProgress = 100;
-    benefitMessage = "¡Tu envío va por cuenta de VIBE! Disfruta del 100% de descuento en el valor del envío";
-  } else if (subtotal >= 100000) {
-    benefitProgress = ((subtotal - 100000) / 150000) * 100;
-    benefitMessage = `¡VIBE ya te da 50% de descuento en el envío! Agrega <strong>${money(250000 - subtotal)}</strong> y consigue el envío gratis`;
+    benefitItem = `<div class="cart-progress-minimum-met cart-progress-benefit-met" role="status"><span aria-hidden="true">✓</span> ¡Tu envío va por cuenta de VIBE! 🫧🎀</div>
+      <small>Desde $100.000: -50% en el valor del envío · Desde $250.000: envío gratis</small>`;
   } else {
-    benefitProgress = (subtotal / 100000) * 100;
-    benefitMessage = `¡VIBE te premia por comprar más! Agrega <strong>${money(100000 - subtotal)}</strong> y recibe 50% de descuento en el valor del envío`;
+    const benefitProgress = subtotal >= 100000
+      ? ((subtotal - 100000) / 150000) * 100
+      : (subtotal / 100000) * 100;
+    const benefitMessage = subtotal >= 100000
+      ? `¡Ya tienes -50% en el valor del envío! Te faltan <strong>${money(250000 - subtotal)}</strong> para que VIBE cubra el resto 🎀`
+      : `Te faltan <strong>${money(100000 - subtotal)}</strong> para recibir -50% en el valor del envío 🫧`;
+    benefitItem = `<div class="cart-progress-item">
+        <div class="cart-progress-copy"><strong>¡Un mimo para tu envío! 🎀</strong><span>${benefitMessage}</span></div>
+        <div class="cart-progress-track" role="progressbar" aria-label="Progreso hacia el siguiente beneficio de envío" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(benefitProgress)}"><span style="width:${benefitProgress}%"></span></div>
+        <small>Desde $100.000: -50% en el valor del envío · Desde $250.000: envío gratis</small>
+      </div>`;
   }
   return `<section class="cart-progress" aria-label="Progreso de compra y beneficios">
     ${minimumItem}
-    <div class="cart-progress-item">
-      <div class="cart-progress-copy"><strong>¡En VIBE, comprar más tiene premio!</strong><span>${benefitMessage}</span></div>
-      <div class="cart-progress-track" role="progressbar" aria-label="Progreso hacia el siguiente beneficio de envío" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(benefitProgress)}"><span style="width:${benefitProgress}%"></span></div>
-      <small>Desde $100.000: -50% en el valor del envío · Desde $250.000: envío gratis</small>
-    </div>
+    ${benefitItem}
   </section>`;
 }
 
