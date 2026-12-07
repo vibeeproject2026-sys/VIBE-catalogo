@@ -843,9 +843,12 @@ function cartEmptyHtml() {
 
 function cartProgressHtml(subtotal) {
   const minProgress = Math.min(100, (subtotal / MINIMUM_ORDER_SUBTOTAL) * 100);
-  const minMessage = subtotal >= MINIMUM_ORDER_SUBTOTAL
-    ? "¡Listo! Ya alcanzaste el mínimo de compra VIBE"
-    : `¡Estás muy cerca! Te faltan <strong>${money(MINIMUM_ORDER_SUBTOTAL - subtotal)}</strong> para completar tu compra mínima de $40.000 en envíos fuera de Chía`;
+  const minimumItem = subtotal >= MINIMUM_ORDER_SUBTOTAL
+    ? `<div class="cart-progress-minimum-met" role="status"><span aria-hidden="true">✓</span> ¡Tu compra ya cumple el mínimo VIBE para envío fuera de Chía!</div>`
+    : `<div class="cart-progress-item">
+        <div class="cart-progress-copy"><strong>¡Completa tu compra y disfruta tu VIBE!</strong><span>¡Estás muy cerca! Te faltan <strong>${money(MINIMUM_ORDER_SUBTOTAL - subtotal)}</strong> para completar el mínimo de $40.000 en envíos fuera de Chía</span></div>
+        <div class="cart-progress-track" role="progressbar" aria-label="Progreso hacia el mínimo de compra" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(minProgress)}"><span style="width:${minProgress}%"></span></div>
+      </div>`;
   let benefitProgress, benefitMessage;
   if (subtotal >= 250000) {
     benefitProgress = 100;
@@ -858,10 +861,7 @@ function cartProgressHtml(subtotal) {
     benefitMessage = `¡VIBE te premia por comprar más! Agrega <strong>${money(100000 - subtotal)}</strong> y recibe 50% de descuento en el valor del envío`;
   }
   return `<section class="cart-progress" aria-label="Progreso de compra y beneficios">
-    <div class="cart-progress-item">
-      <div class="cart-progress-copy"><strong>¡Completa tu compra y disfruta tu VIBE!</strong><span>${minMessage}</span></div>
-      <div class="cart-progress-track" role="progressbar" aria-label="Progreso hacia el mínimo de compra" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(minProgress)}"><span style="width:${minProgress}%"></span></div>
-    </div>
+    ${minimumItem}
     <div class="cart-progress-item">
       <div class="cart-progress-copy"><strong>¡En VIBE, comprar más tiene premio!</strong><span>${benefitMessage}</span></div>
       <div class="cart-progress-track" role="progressbar" aria-label="Progreso hacia el siguiente beneficio de envío" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(benefitProgress)}"><span style="width:${benefitProgress}%"></span></div>
