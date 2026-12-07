@@ -849,7 +849,7 @@ function cartProgressHtml(subtotal) {
   let benefitProgress, benefitMessage;
   if (subtotal >= 250000) {
     benefitProgress = 100;
-    benefitMessage = "¡Tu envío va por cuenta de VIBE! Disfruta el 100% de descuento";
+    benefitMessage = "¡Tu envío va por cuenta de VIBE! Disfruta del 100% de descuento en el valor del envío";
   } else if (subtotal >= 100000) {
     benefitProgress = ((subtotal - 100000) / 150000) * 100;
     benefitMessage = `¡VIBE ya te da 50% de descuento en el envío! Agrega <strong>${money(250000 - subtotal)}</strong> y consigue el envío gratis`;
