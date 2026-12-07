@@ -841,6 +841,35 @@ function cartEmptyHtml() {
   </div>`;
 }
 
+function cartProgressHtml(subtotal) {
+  const minProgress = Math.min(100, (subtotal / MINIMUM_ORDER_SUBTOTAL) * 100);
+  const minMessage = subtotal >= MINIMUM_ORDER_SUBTOTAL
+    ? "¡Mínimo de compra alcanzado!"
+    : `Te faltan <strong>${money(MINIMUM_ORDER_SUBTOTAL - subtotal)}</strong> para alcanzar el mínimo de compra de $40.000`;
+  let benefitProgress, benefitMessage;
+  if (subtotal >= 250000) {
+    benefitProgress = 100;
+    benefitMessage = "¡Desbloqueaste el 100% de subsidio del envío!";
+  } else if (subtotal >= 100000) {
+    benefitProgress = ((subtotal - 100000) / 150000) * 100;
+    benefitMessage = `¡50% de subsidio desbloqueado! Agrega <strong>${money(250000 - subtotal)}</strong> para obtener el 100%`;
+  } else {
+    benefitProgress = (subtotal / 100000) * 100;
+    benefitMessage = `Agrega <strong>${money(100000 - subtotal)}</strong> para desbloquear el 50% de subsidio del envío`;
+  }
+  return `<section class="cart-progress" aria-label="Progreso de compra y beneficios">
+    <div class="cart-progress-item">
+      <div class="cart-progress-copy"><strong>Compra mínima: $40.000</strong><span>${minMessage}</span></div>
+      <div class="cart-progress-track" role="progressbar" aria-label="Progreso hacia el mínimo de compra" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(minProgress)}"><span style="width:${minProgress}%"></span></div>
+    </div>
+    <div class="cart-progress-item">
+      <div class="cart-progress-copy"><strong>Beneficios de envío</strong><span>${benefitMessage}</span></div>
+      <div class="cart-progress-track" role="progressbar" aria-label="Progreso hacia el siguiente beneficio de envío" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(benefitProgress)}"><span style="width:${benefitProgress}%"></span></div>
+      <small>Desde $100.000: 50% de subsidio · Desde $250.000: 100% de subsidio</small>
+    </div>
+  </section>`;
+}
+
 function renderCart() {
   $("#cartCount").textContent = getCartCount();
   $("#cartTotal").textContent = money(getCartTotal());
@@ -848,6 +877,7 @@ function renderCart() {
   $("#checkoutButton").disabled = !items.length;
   $("#checkoutButton").style.opacity = items.length ? "1" : ".45";
   $("#cartItems").innerHTML = items.length ? priceChangesNotice(pendingPriceNotice) + items.map(cartItemHtml).join("") : cartEmptyHtml();
+  $("#cartProgress").innerHTML = items.length ? cartProgressHtml(getCartTotal()) : "";
   // «Continuar comprando» solo con productos (vacío ya ofrece «Ver catálogo»).
   $("#continueShopping").closest(".cart-continue-row").classList.toggle("hidden", !items.length);
 }
@@ -1803,12 +1833,28 @@ $("#closeCart").onclick = closeCart;
 $("#continueShopping").onclick = closeCart;
 $("#overlay").onclick = closeCart;
 $("#closeProduct").onclick = () => $("#productDialog").close();
+const MINIMUM_ORDER_SUBTOTAL = 40000;
 $("#checkoutButton").onclick = () => {
   if (!getCart().length) return;
   track("begin_checkout", cartEventParams());
   closeCart();
+  if (getCartTotal() < MINIMUM_ORDER_SUBTOTAL) {
+    $("#minimumNoticeDialog").showModal();
+    return;
+  }
   openCheckout();
 };
+$("#minimumNoticeDialog").addEventListener("click", (e) => {
+  if (e.target.id === "minimumNoticeChia") {
+    $("#minimumNoticeDialog").close();
+    openCheckout();
+    return;
+  }
+  if (e.target.id === "minimumNoticeContinue") {
+    $("#minimumNoticeDialog").close();
+    $("#catalogo").scrollIntoView({ behavior: "smooth" });
+  }
+});
 $("#closeCheckout").onclick = () => $("#checkoutDialog").close();
 
 bindCartSwipe($("#cartItems"));
