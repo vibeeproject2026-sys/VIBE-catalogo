@@ -1297,6 +1297,9 @@ footer .wrap.footer-grid{display:grid;grid-template-columns:1.1fr 1fr 1.3fr;gap:
 
 /* Compra mínima y beneficios visibles en el carrito. */
 .cart-progress{display:grid;gap:16px;margin-bottom:16px}
+.cart-progress-minimum-met{display:flex;align-items:center;gap:8px;padding:3px 0;color:#bbb;font-size:11px;line-height:1.4}
+.cart-progress-minimum-met>span{display:inline-flex;align-items:center;justify-content:center;flex:0 0 17px;width:17px;height:17px;border-radius:50%;background:var(--pink);color:#fff;font-size:11px;font-weight:800}
+
 .cart-progress-item{display:grid;gap:7px}
 .cart-progress-copy{display:grid;gap:3px}
 .cart-progress-copy strong{font-size:12px;color:#fff}
