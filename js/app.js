@@ -844,9 +844,9 @@ function cartEmptyHtml() {
 function cartProgressHtml(subtotal) {
   const minProgress = Math.min(100, (subtotal / MINIMUM_ORDER_SUBTOTAL) * 100);
   const minimumItem = subtotal >= MINIMUM_ORDER_SUBTOTAL
-    ? `<div class="cart-progress-minimum-met" role="status"><span aria-hidden="true">✓</span> ¡Tu compra ya cumple el mínimo VIBE para envío fuera de Chía!</div>`
+    ? `<div class="cart-progress-minimum-met" role="status"><span aria-hidden="true">✓</span> ¡Tu pedido ya cumple el mínimo VIBE! 💗</div>`
     : `<div class="cart-progress-item">
-        <div class="cart-progress-copy"><strong>¡Completa tu compra y disfruta tu VIBE!</strong><span>¡Estás muy cerca! Te faltan <strong>${money(MINIMUM_ORDER_SUBTOTAL - subtotal)}</strong> para completar el mínimo de $40.000 en envíos fuera de Chía</span></div>
+        <div class="cart-progress-copy"><strong>¡Completa tu compra y disfruta tu VIBE!</strong><span>¡Estás muy cerca! Te faltan <strong>${money(MINIMUM_ORDER_SUBTOTAL - subtotal)}</strong> para completar el pedido mínimo de $40.000 en compras fuera de Chía</span></div>
         <div class="cart-progress-track" role="progressbar" aria-label="Progreso hacia el mínimo de compra" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(minProgress)}"><span style="width:${minProgress}%"></span></div>
       </div>`;
   let benefitProgress, benefitMessage;
