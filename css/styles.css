@@ -1293,3 +1293,30 @@ footer .wrap.footer-grid{display:grid;grid-template-columns:1.1fr 1fr 1.3fr;gap:
   .consent-banner{flex-direction:column;align-items:stretch;bottom:12px;padding:14px}
   .consent-actions .button{flex:1;min-width:0}
 }
+
+
+/* Compra mínima y beneficios visibles en el carrito. */
+.cart-progress{display:grid;gap:16px;margin-bottom:16px}
+.cart-progress-minimum-met{display:flex;align-items:center;gap:8px;padding:3px 0;color:#bbb;font-size:11px;line-height:1.4}
+.cart-progress-minimum-met>span{display:inline-flex;align-items:center;justify-content:center;flex:0 0 17px;width:17px;height:17px;border-radius:50%;background:var(--pink);color:#fff;font-size:11px;font-weight:800}
+
+.cart-progress-item{display:grid;gap:7px}
+.cart-progress-copy{display:grid;gap:3px}
+.cart-progress-copy strong{font-size:12px;color:#fff}
+.cart-progress-copy span{font-size:11px;line-height:1.45;color:#bbb}
+.cart-progress-copy span strong{color:#fff}
+.cart-progress-item>small{font-size:10px;line-height:1.4;color:#888}
+.cart-progress-track{height:7px;overflow:hidden;border-radius:999px;background:#292929}
+.cart-progress-track>span{display:block;height:100%;border-radius:inherit;background:var(--pink);transition:width .25s ease}
+.minimum-notice-dialog{width:min(440px,calc(100% - 28px));padding:0;border:1px solid #333;border-radius:20px;background:#101010;color:#fff;box-shadow:0 24px 70px #000b}
+.minimum-notice-dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
+.minimum-notice-content{padding:30px}
+.minimum-notice-content .eyebrow{margin-bottom:12px;color:var(--pink)}
+.minimum-notice-content h2{margin:0 0 16px;font-size:25px}
+.minimum-notice-content p{font-size:14px;line-height:1.55;color:#ddd;margin:0 0 12px}
+.minimum-notice-content p strong{color:#fff}
+.minimum-notice-content>small{display:block;color:#999;font-size:11px;line-height:1.5;margin-top:14px}
+.minimum-notice-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.minimum-notice-actions .button{min-height:46px;padding:10px 12px;font-size:12px}
+@media(max-width:420px){.minimum-notice-content{padding:24px}.minimum-notice-actions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cart-progress-track>span{transition:none}}
