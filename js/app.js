@@ -844,24 +844,24 @@ function cartEmptyHtml() {
 function cartProgressHtml(subtotal) {
   const minProgress = Math.min(100, (subtotal / MINIMUM_ORDER_SUBTOTAL) * 100);
   const minimumItem = subtotal >= MINIMUM_ORDER_SUBTOTAL
-    ? `<div class="cart-progress-minimum-met" role="status"><span aria-hidden="true">✓</span> ¡Tu pedido ya cumple el mínimo VIBE! 💗</div>`
+    ? `<div class="cart-progress-minimum-met" role="status"><span aria-hidden="true">✓</span> ¡Tu pedido ya cumple el mínimo VIBE! 💖</div>`
     : `<div class="cart-progress-item">
-        <div class="cart-progress-copy"><strong>¡Completa tu compra y disfruta tu VIBE!</strong><span>¡Estás muy cerca! Te faltan <strong>${money(MINIMUM_ORDER_SUBTOTAL - subtotal)}</strong> para completar el pedido mínimo de $40.000 en compras fuera de Chía</span></div>
+        <div class="cart-progress-copy"><strong>¡Completa tu compra y disfruta tu VIBE!</strong><span>¡Estás muy cerca! Te faltan <strong>${money(MINIMUM_ORDER_SUBTOTAL - subtotal)}</strong> para completar el pedido mínimo de $40.000 en compras fuera de Chía 💖</span></div>
         <div class="cart-progress-track" role="progressbar" aria-label="Progreso hacia el mínimo de compra" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(minProgress)}"><span style="width:${minProgress}%"></span></div>
       </div>`;
   let benefitItem;
   if (subtotal >= 250000) {
-    benefitItem = `<div class="cart-progress-minimum-met cart-progress-benefit-met" role="status"><span aria-hidden="true">✓</span> ¡Tu envío va por cuenta de VIBE! 🫧🎀</div>
+    benefitItem = `<div class="cart-progress-minimum-met cart-progress-benefit-met" role="status"><span aria-hidden="true">✓</span> ¡Tu envío va por cuenta de VIBE! 🎀</div>
       <small>Desde $100.000: -50% en el valor del envío · Desde $250.000: envío gratis</small>`;
   } else {
     const benefitProgress = subtotal >= 100000
       ? ((subtotal - 100000) / 150000) * 100
       : (subtotal / 100000) * 100;
     const benefitMessage = subtotal >= 100000
-      ? `¡Ya tienes -50% en el valor del envío! Te faltan <strong>${money(250000 - subtotal)}</strong> para que VIBE cubra el resto 🎀`
+      ? `¡Ya tienes -50% en el valor del envío! Te faltan <strong>${money(250000 - subtotal)}</strong> para que VIBE cubra el resto 🫦`
       : `Te faltan <strong>${money(100000 - subtotal)}</strong> para recibir -50% en el valor del envío 🫧`;
     benefitItem = `<div class="cart-progress-item">
-        <div class="cart-progress-copy"><strong>¡Un mimo para tu envío! 🎀</strong><span>${benefitMessage}</span></div>
+        <div class="cart-progress-copy"><strong>¡Un mimo para tu envío!</strong><span>${benefitMessage}</span></div>
         <div class="cart-progress-track" role="progressbar" aria-label="Progreso hacia el siguiente beneficio de envío" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(benefitProgress)}"><span style="width:${benefitProgress}%"></span></div>
         <small>Desde $100.000: -50% en el valor del envío · Desde $250.000: envío gratis</small>
       </div>`;
